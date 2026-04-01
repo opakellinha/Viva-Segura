@@ -1,0 +1,217 @@
+#include <stdio.h>
+
+int main() {
+
+    // variável do menu
+    int opcao;
+
+    // ===== DADOS DA USUÁRIA =====
+    char nome[50];
+    char telefone[20];
+    char endereco[100];
+    char cpf[20];
+    char rg[20];
+
+    // ===== CONTATO DE EMERGÊNCIA =====
+    char nomeContato[50];
+    char telefoneContato[20];
+
+    // ===== DENÚNCIA =====
+    char relato[200];
+
+    // DO-WHILE = repete o sistema até escolher sair
+    do {
+
+        // ===== MENU =====
+        printf("\n=========================================\n");
+        printf("          VIVA SEGURA SYSTEM\n");
+        printf("=========================================\n");
+        printf(" [1] Cadastro\n");
+        printf(" [2] Denuncia\n");
+        printf(" [3] Emergencia\n");
+        printf(" [4] Monitoramento\n");
+        printf(" [5] Apoio Psicologico\n");
+        printf(" [6] Apoio Juridico\n");
+        printf(" [7] Servicos e Telefones\n");
+        printf(" [0] Sair\n");
+        printf("=========================================\n");
+
+        printf(" Escolha uma opcao: ");
+        scanf("%d", &opcao);
+
+        getchar(); // limpa o ENTER do teclado
+
+        printf("\n-----------------------------------------\n");
+
+        // ===== 1 - CADASTRO =====
+        if (opcao == 1) {
+
+            printf("          CADASTRO COMPLETO\n");
+            printf("-----------------------------------------\n");
+
+            // lê nome completo (permite espaço)
+            printf(" Nome completo: ");
+            scanf(" %[^\n]", nome);
+
+            // CPF da usuária
+            printf(" CPF: ");
+            scanf("%s", cpf);
+
+            // RG da usuária
+            printf(" RG: ");
+            scanf("%s", rg);
+
+            // telefone
+            printf(" Telefone: ");
+            scanf("%s", telefone);
+
+            // endereço completo
+            printf(" Endereco: ");
+            scanf(" %[^\n]", endereco);
+
+            // cadastro do contato de emergência
+            printf("\n--- CONTATO DE EMERGENCIA ---\n");
+
+            printf(" Nome do contato: ");
+            scanf(" %[^\n]", nomeContato);
+
+            printf(" Telefone (WhatsApp): ");
+            scanf("%s", telefoneContato);
+
+            // mensagem final
+            printf("\n Cadastro realizado com sucesso!\n");
+
+            // mostra os dados cadastrados
+            printf("\n===== DADOS REGISTRADOS =====\n");
+            printf(" Nome: %s\n", nome);
+            printf(" CPF: %s\n", cpf);
+            printf(" RG: %s\n", rg);
+            printf(" Telefone: %s\n", telefone);
+            printf(" Endereco: %s\n", endereco);
+
+            printf("\n Contato de emergencia:\n");
+            printf(" Nome: %s\n", nomeContato);
+            printf(" Telefone: %s\n", telefoneContato);
+
+            printf("\n Em caso de perigo:\n");
+            printf(" - Localizacao sera enviada\n");
+            printf(" - Contato sera avisado\n");
+        }
+
+        // ===== 2 - DENÚNCIA =====
+        else if (opcao == 2) {
+
+            printf("          DENUNCIA\n");
+            printf("-----------------------------------------\n");
+
+            printf(" Descreva o ocorrido:\n> ");
+            scanf(" %[^\n]", relato); // lê frase completa
+
+            printf("\n Enviando denuncia...\n");
+            printf(" -> Delegacia da Mulher (DDM/DEAM)\n");
+            printf(" -> Patrulha Maria da Penha\n");
+
+            printf("\n Denuncia registrada com sucesso!\n");
+            printf(" Sua identidade esta protegida.\n");
+        }
+
+        // ===== 3 - EMERGÊNCIA =====
+        else if (opcao == 3) {
+
+            printf("          EMERGENCIA\n");
+            printf("-----------------------------------------\n");
+
+            printf(" ALERTA SILENCIOSO ATIVADO\n");
+            printf(" Localizacao enviada para contatos cadastrados.\n");
+            printf(" Policia acionada.\n");
+
+            printf("\n ORIENTACOES:\n");
+            printf(" - Va para um local seguro\n");
+            printf(" - Evite confronto\n");
+            printf(" - Fique perto de pessoas\n");
+            printf(" - Aguarde ajuda\n");
+        }
+
+        // ===== 4 - MONITORAMENTO =====
+        else if (opcao == 4) {
+
+            printf("          MONITORAMENTO\n");
+            printf("-----------------------------------------\n");
+
+            printf(" Sistema ativado.\n");
+            printf(" Aguardando palavra-chave de seguranca...\n");
+
+            printf("\n Se voce se sentir em perigo:\n");
+            printf(" - Fale a palavra-chave\n");
+            printf(" - O sistema enviara alerta automaticamente\n");
+        }
+
+        // ===== 5 - APOIO PSICOLÓGICO =====
+        else if (opcao == 5) {
+
+            printf("       APOIO PSICOLOGICO\n");
+            printf("-----------------------------------------\n");
+
+            printf(" Voce nao esta sozinha.\n");
+            printf(" Ligue: 188 (CVV)\n");
+
+            printf("\n Mensagens:\n");
+            printf(" Voce e forte.\n");
+            printf(" Voce merece respeito.\n");
+            printf(" Buscar ajuda e coragem.\n");
+        }
+
+        // ===== 6 - APOIO JURÍDICO =====
+        else if (opcao == 6) {
+
+            printf("        APOIO JURIDICO\n");
+            printf("-----------------------------------------\n");
+
+            printf(" Direitos:\n");
+            printf(" - Medida protetiva\n");
+            printf(" - Afastamento do agressor\n");
+            printf(" - Direito a pensao\n");
+
+            printf("\n Procure:\n");
+            printf(" - Defensoria Publica\n");
+            printf(" - Delegacia da Mulher\n");
+
+            printf("\n Ligue 180 para orientacao.\n");
+        }
+
+        // ===== 7 - SERVIÇOS =====
+        else if (opcao == 7) {
+
+            printf("      SERVICOS E TELEFONES\n");
+            printf("-----------------------------------------\n");
+
+            printf("[1] Policia Militar - 190\n");
+            printf("[2] SAMU - 192\n");
+            printf("[3] Central da Mulher - 180\n");
+            printf("[4] CVV - 188\n");
+
+            printf("\n Em caso de emergencia, ligue imediatamente.\n");
+        }
+
+        // ===== SAIR =====
+        else if (opcao == 0) {
+
+            printf("\n Encerrando sistema...\n");
+            printf(" Voce e importante. Cuide-se.\n");
+        }
+
+        // ===== OPÇÃO INVÁLIDA =====
+        else {
+            printf(" Opcao invalida!\n");
+        }
+
+        // pausa (espera ENTER)
+        if (opcao != 0) {
+            printf("\nPressione ENTER para continuar...");
+            getchar();
+        }
+
+    } while (opcao != 0);
+
+    return 0;
+}
